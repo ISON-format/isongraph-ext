@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Specifications: `13-SEMANTIC-2.md` section 7, condition 7 no longer reads "not started": Core's semantic golden corpus (`vectors/semantic/`, Core PR #7) covers section 8 and runs on Python, TypeScript and JavaScript, with digests pending the section 3 freeze. Section 8 names the corpus. No other G-ID condition changes, and the gate is not passed.
 - Specifications: new non-normative `docs/blueprint/27-IGRV1-IGD1-DESIGN.md`, a DRAFT (rev 1) design proposal for revision identity (IGRV/1) and delta (IGD/1), written by a downstream consumer. It has not been reviewed or adopted by Ext (EXT-5 is on hold), is not frozen, is blocked on the Semantic/2 freeze (`13` section 7), has no code and no vectors, and changes nothing existing.
 
 ## [0.5.0] — 2026-11-26 — IGAR/1 admission receipts, typed addresses and IGDC/1 consumption hints

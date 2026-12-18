@@ -267,7 +267,7 @@ Ext binds to the Core Conformance Receipt (`15-CORE-CONFORMANCE-CORPUS.md` §8),
 | 4 | Scalar domain + numeric normal form frozen independently of ISONCS | spec'd |
 | 5 | Undirected mirror collapse/conflict frozen | spec'd |
 | 6 | Semantic digest ≠ artifact digest; writer identity required | spec'd |
-| 7 | Pre-E3 golden corpus executes on Python **and** TypeScript, incl. signed int ids | **not started** — vectors listed in §8 |
+| 7 | Pre-E3 golden corpus executes on Python **and** TypeScript, incl. signed int ids | **executes, digests pending §3** — Core `vectors/semantic/` (Core PR #7, merged 2026-12-02, `0dcfba5`) covers every §8 item, signed int ids included, and its runners pass in Core CI on Python, TypeScript and JavaScript; Rust, C# and C++ have no runner (`todo`). Every identifiable vector carries `digest = pending-G-ID-freeze` and is checked by its normal-form listing until §3 is frozen. The corpus README records open findings against this draft (§1.5 twin test, §2.3 mirror conflicts not visible after load, exponent-spelled floats) |
 | 8 | Reachable out-of-domain failures named and present in E0 invariants | this doc + `14-E0-FORENSICS.md` |
 | 9 | Semantic vs persistence conformance separated; Core persistence claims require round-trip Semantic/2 invariance | spec'd; Core patch adds the round-trip tests |
 
@@ -288,4 +288,4 @@ structure:  directed vs undirected (must differ), undirected mirror collapse, un
 receipts:   same graph two writers → same semantic digest, different artifact digest
 ```
 
-Each vector: ISON text, expected `SemanticStatus`, expected digest (once §3 is frozen), expected per-port `PersistenceStatus`. The corpus is consumed by Ext and **owned upstream** by Core (F8); E11/E12 pin `core_vector_corpus_commit` + `core_vector_corpus_digest`.
+Each vector: ISON text, expected `SemanticStatus`, expected digest (once §3 is frozen), expected per-port `PersistenceStatus`. The corpus is consumed by Ext and **owned upstream** by Core (F8); E11/E12 pin `core_vector_corpus_commit` + `core_vector_corpus_digest`. The corpus is Core's `vectors/semantic/` (pinned with Core's `scripts/corpus_digest.py vectors/semantic`); its README maps each item above to its vectors.

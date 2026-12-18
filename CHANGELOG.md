@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Specifications: new non-normative `docs/blueprint/27-IGRV1-IGD1-DESIGN.md`, a DRAFT (rev 1) design proposal for revision identity (IGRV/1) and delta (IGD/1), written by a downstream consumer. It has not been reviewed or adopted by Ext (EXT-5 is on hold), is not frozen, is blocked on the Semantic/2 freeze (`13` section 7), has no code and no vectors, and changes nothing existing.
+
 ## [0.5.0] — 2026-11-26 — IGAR/1 admission receipts, typed addresses and IGDC/1 consumption hints
 
 - Release 0.5.0 collects the IGAR/1, IGDC/1 and typed-address work merged on `main` after 0.4.1. The library code and vectors are as merged at `7e6b5d3`; the release itself changes the version fields and documentation only.

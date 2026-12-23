@@ -38,15 +38,21 @@ flowchart LR
     X["<b>graph.igx.ison</b><br/>IGX/1 · binding"]
     P["<b>graph.igpv.ison</b><br/>IGPV/1 · provenance"]
     D["<b>graph.igdm.ison</b><br/>IGDM/1 · datamatics"]
+    C["<b>graph.igdc.ison</b><br/>IGDC/1 · consumption hints"]
+    R["<b>graph.igar.ison</b><br/>IGAR/1 · admission receipt"]
     G -. "SHA-256" .- X
     G -. "SHA-256" .- P
     G -. "SHA-256" .- D
     X --> V{{"verify · admit"}}
     P --> V
     D --> V
+    D -- "derive" --> C
+    V -- "issue" --> R
+    C -. "optional" .-> R
+    R --> A{{"authorize · pin + policy"}}
 ```
 
-Core works without any of it. Add a companion only when you need the answer it gives.
+Core works without any of it. Add a companion only when you need the answer it gives. IGP/1 projection is the one capability that produces a new graph rather than a companion: an ordinary graph plus IGPV/1 lineage.
 
 ## What you get
 
@@ -197,7 +203,7 @@ Ext never reinterprets the document, and it carries no vocabulary from any one d
 
 ISONGraphExt is an offline Python library with CLI entry points. **The graph stays in Core; extensions live in companion files.** The following overview shows how producers, artifacts, verification and consumers connect.
 
-[![Full ISONGraphExt architecture: producers, graph and companion files, verification library, admission policy and external consumers](docs/architecture/full-architecture.png)](docs/architecture/full-architecture.png)
+[![Full ISONGraphExt architecture: producer, graph and companion files, verification library with projection, hints, receipts and admission policy, and external consumers](docs/architecture/full-architecture.png)](docs/architecture/full-architecture.png)
 
 ### Files and responsibilities
 
@@ -208,20 +214,23 @@ An application uses ISONGraph Core to produce `graph.ison`, containing nodes, ed
 | `graph.igx.ison` | **Binding:** records the Core baseline, conformance receipt, identity claim and declared capabilities. | SHA-256 of the exact graph bytes. Capability rows also pin the bytes of declared payloads. |
 | `graph.igpv.ison` | **Provenance:** records source artifacts, producers, object attributions and derivation lineage. | Target graph digest and serialization profile; its payload digest is declared in IGX. |
 | `graph.igdm.ison` | **Presentation intent:** describes roles, emphasis, badges, groups, layout hints and accessibility text. | Target graph digest and serialization profile; its payload digest is declared in IGX. |
+| `graph.igdc.ison` | **Consumption hints:** the hints a viewer reads from a verified IGDM/1 payload, with every address in a typed form. | Derived by a pure function from the IGDM payload, binding and graph; it names the target digest and is not an IGX capability. |
+| `graph.igar.ison` | **Admission receipt:** an unsigned record of what one verifier computed under a named verifier profile. | Names the exact target, binding, payload and optional hint-document digests; it is not an IGX capability. |
 
-IGPV and IGDM are independently optional; neither requires the other. Their verification APIs require an IGX binding. A Core-only consumer can read the original graph without loading any extension.
+IGPV and IGDM are independently optional; neither requires the other. Their verification APIs require an IGX binding. IGDC/1 needs a verified IGDM/1 payload, and IGAR/1 needs the inputs it records. IGP/1 projection is not a file of this table: it returns an ordinary graph plus an IGPV/1 lineage payload. A Core-only consumer can read the original graph without loading any extension.
 
 ### Verification and admission flow
 
 The schematic expands the implementation into its verification stages, shared support modules and consumer boundary. Open the image for full-size detail, or use the [editable SVG](docs/architecture/architecture-schematic.svg).
 
-[![Technical schematic of IGX V0–V5, IGPV P0–P5, IGDM D0–D4 and admission A1–A3](docs/architecture/architecture-schematic.png)](docs/architecture/architecture-schematic.png)
+[![Technical schematic of IGX V0–V5, IGPV P0–P5, IGDM D0–D4, IGP Q0–Q4, IGDC C0–C4, IGAR R0–R6, admission A1–A3 and authorization](docs/architecture/architecture-schematic.png)](docs/architecture/architecture-schematic.png)
 
 1. **Produce and bind.** Create the graph, serialize any payloads, and create an IGX binding that records their digests. The graph bytes are unchanged.
 2. **Verify the binding.** IGX checks the runtime, binding shape, Core baseline, receipt references, source bytes and capability support through V0–V5. Shared support includes embedded baselines and receipts, canonical ISON serialization, SHA-256 and a capability registry.
 3. **Verify each supplied payload.** IGPV runs P0–P5 to check the payload binding, structure, references, graph objects and supplied source locators. IGDM runs D0–D4 to check its binding, structure, references and graph objects. Each payload verifier invokes IGX verification itself. Byte and row budgets bound input processing; unavailable provenance evidence remains explicitly unverified.
 4. **Apply admission policy.** `verify_and_admit` passes the fresh verification result into admission: A1 checks baseline currency, A2 checks whether the identity claim is admissible, and A3 reports consumer posture. Successful verification and permission to use the binding are separate results.
-5. **Consume the result.** Applications decide how to use the reports and admission decision. Viewers combine the graph with verified IGDM intent and choose layout, styling and interaction. Rendering belongs to the consumer; Ext supplies no renderer.
+5. **Derive hints, record the run, authorize.** IGDC/1 derives typed hints from a verified IGDM payload (C0–C4). IGAR/1 `issue` records what a verifier computed (R0–R6) in an unsigned receipt. The only operation that authorizes use of a hint set is `authorize_hints`, which requires the receipt to be pinned by the consumer, the exact bytes, and a policy match together.
+6. **Consume the result.** Applications decide how to use the reports, the admission decision and any authorized hints. Viewers combine the graph with verified IGDM intent and choose layout, styling and interaction. Rendering belongs to the consumer; Ext supplies no renderer.
 
 The reference runtime pins `ison-graph==1.4.1` and `ison-py==1.2.0`. These checks establish byte consistency and checkable lineage; they do not authenticate authorship or establish that source statements are true. See the [architecture notes](docs/architecture/README.md) for source references and verification-order details, and the [normative specifications](docs/blueprint/README.md) for the complete contracts.
 
@@ -248,7 +257,7 @@ ISONGraphExt is an **early-stage (alpha)** release, published on PyPI as `isongr
 
 ## Documentation
 
-[`docs/blueprint/`](docs/blueprint/README.md) holds the normative texts: the Ext/Core contract (`16`), IGX/1 (`17`), IGPV/1 (`18`), IGDM/1 (`19`) and IGP/1 (`21`), plus IGDC/1 (`26`) and IGAR/1 (`25`); the IGAR/1 trust-policy file is described in [`docs/igar-policy-format.md`](docs/igar-policy-format.md). [`CHANGELOG.md`](CHANGELOG.md) lists what changed, [`CONTRIBUTING.md`](CONTRIBUTING.md) explains how to work on the project and how releases are made, and [`SECURITY.md`](SECURITY.md) explains how to report a vulnerability privately.
+[`docs/blueprint/`](docs/blueprint/README.md) holds the normative texts: the Ext/Core contract (`16`), IGX/1 (`17`), IGPV/1 (`18`), IGDM/1 (`19`) and IGP/1 (`21`), plus IGDC/1 (`26`) and IGAR/1 (`25`); the IGAR/1 trust-policy file is described in [`docs/igar-policy-format.md`](docs/igar-policy-format.md). Two further documents there are not normative: [`ERRATA.md`](docs/blueprint/ERRATA.md) records where a published table or example differs from the vectors, and [`27-IGRV1-IGD1-DESIGN.md`](docs/blueprint/27-IGRV1-IGD1-DESIGN.md) is a design proposal for revision and delta that Ext has not adopted. [`CHANGELOG.md`](CHANGELOG.md) lists what changed, [`CONTRIBUTING.md`](CONTRIBUTING.md) explains how to work on the project and how releases are made, and [`SECURITY.md`](SECURITY.md) explains how to report a vulnerability privately.
 
 ## License
 

@@ -24,7 +24,7 @@ IGAR/1 adds no budget of its own, and its byte budgets bound bytes, not memory. 
 One synthetic family of graphs, one machine, one run each; treat the numbers as an order of magnitude, not a guarantee.
 
 - Graph: `n` nodes of one type with two short string properties each, joined in a chain by `n-1` directed edges, written by Core as canonical `ison-v1`.
-- Software: Python 3.12.7 on Windows 11; `ison-graph` 1.4.1, `ison-py` 1.2.0, `isongraph-ext` 0.4.1.
+- Software: Python 3.12.7 on Windows 11; `ison-graph` 1.4.1, `ison-py` 1.2.0, `isongraph-ext` 0.4.1. The `igx` and `igp` code measured here is byte-identical in 0.5.0 (no source change under `igx`, `igpv`, `igdm` or `igp` between the 0.4.1 and 0.5.0 tags), so the figures were not repeated. IGDC/1 and IGAR/1 were added in 0.5.0 and have no measurement of their own: their cost is that of IGX/1 bind plus verify on the target plus a Core load, as described above.
 - Method: one fresh process per measurement; the figure is the process's peak working set (`PeakWorkingSetSize` from the Windows API, after the file was read into memory), so it includes the interpreter and the input bytes.
 - Operations: `core` = `ISONGraph.from_ison` only; `igx` = `igx.bind` then `igx.verify`; `igp` = `igp.project` from one anchor with depth 2.
 

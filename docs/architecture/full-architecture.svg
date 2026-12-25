@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1515" viewBox="0 0 1800 1515">
+<rect width="100%" height="100%" fill="#eef3f9"/>
+<rect x="0" y="0" width="1800" height="110" rx="0" fill="#142b49" stroke="#142b49" stroke-width="3"/>
+<text x="60" y="76" font-family="Segoe UI,Arial,sans-serif" font-size="52" font-weight="700" fill="white">ISONGraphExt  |  Full Architecture</text>
+<text x="1180" y="52" font-family="Segoe UI,Arial,sans-serif" font-size="30" font-weight="700" fill="white">Python 3.12+ offline reference library</text>
+<text x="1180" y="90" font-family="Segoe UI,Arial,sans-serif" font-size="28" font-weight="400" fill="#cfe3f5">Version 0.5.0   |   ison-graph 1.4.1, ison-py 1.2.0</text>
+<rect x="30" y="135" width="1740" height="120" rx="18" fill="#fbfdff" stroke="#142b49" stroke-width="3"/>
+<rect x="30" y="135" width="250" height="120" rx="18" fill="#142b49" stroke="#142b49" stroke-width="3"/>
+<text x="50" y="183" font-family="Segoe UI,Arial,sans-serif" font-size="30" font-weight="700" fill="white">Producer</text>
+<text x="50" y="217" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="400" fill="#cfe3f5">Application layer</text>
+<text x="320" y="182" font-family="Segoe UI,Arial,sans-serif" font-size="30" font-weight="700" fill="#142b49">Produces graph bytes with ISONGraph Core</text>
+<text x="320" y="222" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="400" fill="#23334d">The application creates a graph and any companion files; Core owns nodes, edges and properties.</text>
+<polyline points="900,255 900,290" fill="none" stroke="#69798e" stroke-width="3"/>
+<polygon points="900,290 893.9104825224427,277.39374056706254 906.0895174775573,277.39374056706254" fill="#69798e"/>
+<rect x="30" y="290" width="1740" height="270" rx="18" fill="#fbfdff" stroke="#142b49" stroke-width="3"/>
+<rect x="30" y="290" width="250" height="270" rx="18" fill="#142b49" stroke="#142b49" stroke-width="3"/>
+<text x="50" y="338" font-family="Segoe UI,Arial,sans-serif" font-size="30" font-weight="700" fill="white">Artifacts</text>
+<text x="50" y="372" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="400" fill="#cfe3f5">Files on disk</text>
+<rect x="300" y="310" width="232" height="200" rx="16" fill="white" stroke="#61748b" stroke-width="3"/>
+<text x="322" y="346" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#61748b">graph.ison</text>
+<text x="322" y="382" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#23334d">Core graph</text>
+<text x="322" y="410" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#23334d">Original bytes</text>
+<text x="322" y="438" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#23334d">Never modified</text>
+<rect x="542" y="310" width="232" height="200" rx="16" fill="white" stroke="#137e99" stroke-width="3"/>
+<text x="564" y="346" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#137e99">graph.igx.ison</text>
+<text x="564" y="382" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#23334d">IGX/1 binding</text>
+<text x="564" y="410" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#23334d">Pins graph SHA-256</text>
+<text x="564" y="438" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#23334d">Core baseline + receipt</text>
+<text x="564" y="466" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#23334d">Identity claim</text>
+<text x="564" y="494" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#23334d">Capability digests</text>
+<rect x="784" y="310" width="232" height="200" rx="16" fill="white" stroke="#8b57b2" stroke-width="3"/>
+<text x="806" y="346" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#8b57b2">graph.igpv.ison</text>
+<text x="806" y="382" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#23334d">IGPV/1 provenance</text>
+<text x="806" y="410" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#23334d">Source attribution</text>
+<text x="806" y="438" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#23334d">Spans and lineage</text>
+<text x="806" y="466" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#23334d">Names target digest</text>
+<rect x="1026" y="310" width="232" height="200" rx="16" fill="white" stroke="#b47619" stroke-width="3"/>
+<text x="1048" y="346" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#b47619">graph.igdm.ison</text>
+<text x="1048" y="382" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#23334d">IGDM/1 datamatics</text>
+<text x="1048" y="410" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#23334d">Presentation intent</text>
+<text x="1048" y="438" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#23334d">Roles, groups, hints</text>
+<text x="1048" y="466" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#23334d">No colours or fonts</text>
+<rect x="1268" y="310" width="232" height="200" rx="16" fill="white" stroke="#b47619" stroke-width="3"/>
+<text x="1290" y="346" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#b47619">graph.igdc.ison</text>
+<text x="1290" y="382" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#23334d">IGDC/1 hints</text>
+<text x="1290" y="410" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#23334d">Derived from IGDM/1</text>
+<text x="1290" y="438" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#23334d">Typed ids i:7 / s:7</text>
+<text x="1290" y="466" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#23334d">Well-formed only</text>
+<rect x="1510" y="310" width="232" height="200" rx="16" fill="white" stroke="#b0413e" stroke-width="3"/>
+<text x="1532" y="346" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#b0413e">graph.igar.ison</text>
+<text x="1532" y="382" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#23334d">IGAR/1 receipt</text>
+<text x="1532" y="410" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#23334d">What a verifier ran</text>
+<text x="1532" y="438" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#23334d">Unsigned; pin it</text>
+<text x="1532" y="466" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#23334d">Rejection is content</text>
+<text x="300" y="545" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="400" fill="#61748b">IGP/1 projection emits an ordinary graph plus IGPV/1 lineage. Each companion is optional.</text>
+<polyline points="900,560 900,595" fill="none" stroke="#69798e" stroke-width="3"/>
+<polygon points="900,595 893.9104825224427,582.3937405670625 906.0895174775573,582.3937405670625" fill="#69798e"/>
+<rect x="30" y="595" width="1740" height="565" rx="18" fill="#fbfdff" stroke="#142b49" stroke-width="3"/>
+<rect x="30" y="595" width="250" height="565" rx="18" fill="#142b49" stroke="#142b49" stroke-width="3"/>
+<text x="50" y="643" font-family="Segoe UI,Arial,sans-serif" font-size="30" font-weight="700" fill="white">Library</text>
+<text x="50" y="677" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="400" fill="#cfe3f5">Offline, Python</text>
+<rect x="305" y="615" width="420" height="90" rx="16" fill="white" stroke="#142b49" stroke-width="3"/>
+<text x="327" y="655" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700" fill="#142b49">Python API  /  CLI</text>
+<text x="327" y="692" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="400" fill="#23334d">python -m isongraph_ext.&lt;module&gt;</text>
+<rect x="745" y="615" width="195" height="90" rx="16" fill="white" stroke="#137e99" stroke-width="3"/>
+<text x="767" y="655" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700" fill="#137e99">IGX/1</text>
+<text x="767" y="693" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#23334d">verify V0–V5</text>
+<rect x="955" y="615" width="195" height="90" rx="16" fill="white" stroke="#8b57b2" stroke-width="3"/>
+<text x="977" y="655" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700" fill="#8b57b2">IGPV/1</text>
+<text x="977" y="693" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#23334d">verify P0–P5</text>
+<rect x="1165" y="615" width="195" height="90" rx="16" fill="white" stroke="#b47619" stroke-width="3"/>
+<text x="1187" y="655" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700" fill="#b47619">IGDM/1</text>
+<text x="1187" y="693" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#23334d">verify D0–D4</text>
+<rect x="1375" y="615" width="195" height="90" rx="16" fill="white" stroke="#8b57b2" stroke-width="3"/>
+<text x="1397" y="655" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700" fill="#8b57b2">IGP/1</text>
+<text x="1397" y="693" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#23334d">project Q0–Q4</text>
+<rect x="1585" y="615" width="175" height="90" rx="16" fill="white" stroke="#61748b" stroke-width="3"/>
+<text x="1607" y="653" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#61748b">strict_ison</text>
+<text x="1607" y="689" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="400" fill="#23334d">shared reader</text>
+<rect x="305" y="730" width="590" height="130" rx="16" fill="white" stroke="#b47619" stroke-width="3"/>
+<text x="327" y="770" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700" fill="#b47619">IGDC/1  |  C0–C4</text>
+<text x="327" y="808" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#23334d">derive / verify; C4 re-derives from the</text>
+<text x="327" y="836" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#23334d">verified IGDM/1 payload (Python only)</text>
+<rect x="915" y="730" width="845" height="130" rx="16" fill="white" stroke="#b0413e" stroke-width="3"/>
+<text x="937" y="770" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700" fill="#b0413e">IGAR/1  |  R0–R6</text>
+<text x="937" y="808" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#23334d">issue / inspect / subject / policy / authorize / recompute</text>
+<text x="937" y="836" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#23334d">authorize_hints: the only authorization (pin + bytes + policy)</text>
+<rect x="305" y="880" width="420" height="150" rx="16" fill="white" stroke="#61748b" stroke-width="3"/>
+<text x="327" y="920" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700" fill="#61748b">Shared support</text>
+<text x="327" y="957" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="400" fill="#23334d">SHA-256, canonical ISON writer</text>
+<text x="327" y="984" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="400" fill="#23334d">Capability registry</text>
+<text x="327" y="1011" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="400" fill="#23334d">Embedded Core baselines + receipts</text>
+<rect x="745" y="880" width="420" height="150" rx="16" fill="white" stroke="#137e99" stroke-width="3"/>
+<text x="767" y="920" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700" fill="#137e99">Admission policy  |  A1–A3</text>
+<text x="767" y="957" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="400" fill="#23334d">A1 baseline currency</text>
+<text x="767" y="984" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="400" fill="#23334d">A2 identity-claim admissibility</text>
+<text x="767" y="1011" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="400" fill="#23334d">A3 consumer posture</text>
+<rect x="1185" y="880" width="575" height="150" rx="16" fill="white" stroke="#b0413e" stroke-width="3"/>
+<text x="1207" y="920" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700" fill="#b0413e">Trust boundary</text>
+<text x="1207" y="957" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="400" fill="#23334d">Receipts and hints are unsigned, no freshness.</text>
+<text x="1207" y="984" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="400" fill="#23334d">A policy match is not trust; the delivery</text>
+<text x="1207" y="1011" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="400" fill="#23334d">channel and the pins belong to the consumer.</text>
+<text x="305" y="1066" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="400" fill="#61748b">Every verifier reports the first failing step with a stable code. Byte and row limits precede parsing (IGX/1 has none).</text>
+<text x="305" y="1099" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="400" fill="#61748b">Limits do not bound memory: apply process-level controls (docs/resource-limits.md).</text>
+<text x="305" y="1132" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="400" fill="#61748b">Not implemented: revision, delta (IGRV/1, IGD/1: non-normative proposal), DAG projection, cross-port identity.</text>
+<polyline points="900,1160 900,1195" fill="none" stroke="#69798e" stroke-width="3"/>
+<polygon points="900,1195 893.9104825224427,1182.3937405670624 906.0895174775573,1182.3937405670624" fill="#69798e"/>
+<rect x="30" y="1195" width="1740" height="220" rx="18" fill="#fbfdff" stroke="#142b49" stroke-width="3"/>
+<rect x="30" y="1195" width="250" height="220" rx="18" fill="#142b49" stroke="#142b49" stroke-width="3"/>
+<text x="50" y="1243" font-family="Segoe UI,Arial,sans-serif" font-size="30" font-weight="700" fill="white">Consumers</text>
+<text x="50" y="1277" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="400" fill="#cfe3f5">External</text>
+<rect x="305" y="1215" width="405" height="180" rx="16" fill="white" stroke="#137e99" stroke-width="3"/>
+<text x="327" y="1255" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700" fill="#137e99">Verification reports</text>
+<text x="327" y="1293" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#23334d">IGX / IGPV / IGDM / IGP results</text>
+<text x="327" y="1323" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#23334d">Admission decision A1–A3</text>
+<rect x="745" y="1215" width="405" height="180" rx="16" fill="white" stroke="#b0413e" stroke-width="3"/>
+<text x="767" y="1255" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700" fill="#b0413e">Application policy</text>
+<text x="767" y="1293" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#23334d">Allow, warn or reject</text>
+<text x="767" y="1323" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#23334d">Uses TrustedAdmission for hints</text>
+<rect x="1185" y="1215" width="575" height="180" rx="16" fill="white" stroke="#b47619" stroke-width="3"/>
+<text x="1207" y="1255" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700" fill="#b47619">Viewer / renderer</text>
+<text x="1207" y="1293" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#23334d">Graph + authorized hints and intent</text>
+<text x="1207" y="1323" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#23334d">Rendering lives outside Ext</text>
+<rect x="30" y="1435" width="1740" height="50" rx="12" fill="#142b49" stroke="#142b49" stroke-width="3"/>
+<text x="60" y="1471" font-family="Segoe UI,Arial,sans-serif" font-size="26" font-weight="700" fill="white">Graph remains unchanged   •   Offline verification   •   Rendering belongs to consumers</text>
+</svg>

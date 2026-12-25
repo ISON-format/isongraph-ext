@@ -9,6 +9,8 @@ The documents in this directory are the normative texts the code and conformance
 | `18-IGPV1-DESIGN.md` | IGPV/1: provenance - source attribution, locators and derivation lineage |
 | `19-IGDM1-DESIGN.md` | IGDM/1: Datamatics - renderer-neutral presentation intent |
 | `21-IGP1-DESIGN.md` | IGP/1: structural projection - a deterministic, verifiable subgraph with IGPV/1 lineage |
+| `25-IGAR1-DESIGN.md` | IGAR/1: admission receipts - a canonical, unsigned record of what one verifier computed over exact bytes, the verifier profile, the trust boundary and `authorize_hints` (not an IGX capability) |
+| `26-IGDC1-DESIGN.md` | IGDC/1: consumption hints and the typed address mapping into `igs-addr/1` (`i:7` against `s:7`), derived from a verified IGDM/1 payload |
 | `27-IGRV1-IGD1-DESIGN.md` | **Non-normative proposal**, not adopted by Ext (EXT-5 is on hold): IGRV/1 revision identity and IGD/1 delta, DRAFT rev 1, not frozen, blocked on the Semantic/2 freeze; no code or vector follows it |
 | `ERRATA.md` | Non-normative errata: places where a published table or example differs from the vectors or the writer |
 | `13-SEMANTIC-2.md` | Draft graph-identity contract (Semantic/2); not yet frozen |
